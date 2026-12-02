@@ -1,2 +1,0 @@
-Taruh file lagumu di folder ini dengan nama: lagu.mp3
-(atau ganti nama file di assets/js/config.js bagian lagu.file)
