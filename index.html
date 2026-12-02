@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sebuah surat 🤍</title>
+<meta name="description" content="sebuah surat kecil.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤍</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Pinyon+Script&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="locked">
+
+<!-- ===================== LAYER LATAR ===================== -->
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+</div>
+<div class="paper-grain" aria-hidden="true"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"><span></span></div>
+<div id="progress" aria-hidden="true"></div>
+<div class="chapter mono" id="chapter" aria-hidden="true"><span id="chapNo">00</span><i></i><span id="chapName">pembuka</span></div>
+<audio id="bgm" loop preload="auto"></audio>
+
+<!-- ===================== INTRO: AMPLOP ===================== -->
+<div id="intro">
+  <div class="intro-top mono"><span>memuat kenangan</span><span id="loadPct">0%</span></div>
+  <div class="intro-center">
+    <p class="intro-for"><span class="mono">untuk</span> <span class="script" data-c="untuk"></span></p>
+    <button class="env" id="openBtn" aria-label="buka surat">
+      <span class="env-back"></span>
+      <span class="env-paper"><span class="script">maaf</span><span class="mono">— dari <b data-c="dari"></b></span></span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal">♡</span>
+      <span class="tape tape-a"></span>
+      <span class="stamp mini"><span>♡</span></span>
+    </button>
+    <p class="intro-hint hand">ketuk amplopnya <svg class="draw on" viewBox="0 0 64 44"><path pathLength="1" d="M4 10 C 26 6, 48 14, 52 38"/><path pathLength="1" d="M42 30 L52 40 L59 28"/></svg></p>
+  </div>
+  <div class="intro-bottom mono"><span>pakai earphone ya 🎧</span><span>2026</span></div>
+  <div class="curtain c-left"></div><div class="curtain c-right"></div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="top" id="top-bar">
+  <a class="brand" href="#top"><span class="brand-heart">♡</span><span class="hand">untuk <span data-c="untuk"></span></span></a>
+  <nav class="nav mono">
+    <a href="#pengakuan">pengakuan</a><a href="#kenangan">kenangan</a><a href="#alasan">alasan</a><a href="#janji">janji</a><a href="#surat">surat</a>
+  </nav>
+  <button class="music" id="music" aria-label="putar atau jeda lagu">
+    <span class="eq"><i></i><i></i><i></i><i></i></span>
+    <span class="music-text"><span class="mono music-state">lagu</span><span class="music-title" id="musicTitle"></span></span>
+  </button>
+</header>
+
+<main id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="top" data-chapter="00" data-name="pembuka">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="kicker mono rv"><span class="dot"></span><span id="heroKicker"></span> · untuk <span data-c="untuk"></span></p>
+        <h1 class="display hero-title">
+          <span class="hl-line"><span class="split-me" id="heroAtas"></span></span>
+          <span class="hl-line"><em class="u-wrap"><span class="split-me" id="heroKata"></span><svg class="draw u-svg" viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" vector-effect="non-scaling-stroke" stroke-width="6" d="M3 12 C 38 5, 92 3, 140 6 C 164 7.5, 184 9, 197 7"/><path pathLength="1" vector-effect="non-scaling-stroke" stroke-width="3.5" d="M14 17 C 64 12, 122 11, 188 13"/></svg></em><span class="split-me" id="heroBawah"></span></span>
+        </h1>
+        <p class="lede rv" id="heroLede"></p>
+        <p class="hand-note rv"><span id="heroCatatan"></span><svg class="draw" viewBox="0 0 64 44"><path pathLength="1" d="M4 10 C 26 6, 48 14, 52 38"/><path pathLength="1" d="M42 30 L52 40 L59 28"/></svg></p>
+        <div class="hero-cta rv">
+          <a href="#pengakuan" class="btn ink">baca pelan-pelan <span class="arr">↓</span></a>
+          <span class="mono meta">± 4 menit · jangan di-skip</span>
+        </div>
+      </div>
+
+      <div class="hero-stack" id="heroStack">
+        <figure class="polaroid ph1 layer" data-depth="22"><span class="tape"></span><span class="ph-img"><img id="h1img" alt=""></span><figcaption class="hand" id="h1cap"></figcaption></figure>
+        <figure class="polaroid ph2 layer" data-depth="38"><span class="tape pink"></span><span class="ph-img"><img id="h2img" alt=""></span><figcaption class="hand" id="h2cap"></figcaption></figure>
+        <figure class="polaroid ph3 layer" data-depth="12"><span class="tape lav"></span><span class="ph-img"><img id="h3img" alt=""></span><figcaption class="hand" id="h3cap"></figcaption></figure>
+
+        <svg class="orn star s1 layer" data-depth="55" viewBox="0 0 40 40"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+        <svg class="orn star s2 layer" data-depth="30" viewBox="0 0 40 40"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+        <svg class="orn flower f1 layer" data-depth="45" viewBox="0 0 60 60"><g><ellipse cx="30" cy="14" rx="8" ry="12"/><ellipse cx="30" cy="46" rx="8" ry="12"/><ellipse cx="14" cy="30" rx="12" ry="8"/><ellipse cx="46" cy="30" rx="12" ry="8"/></g><circle cx="30" cy="30" r="7" class="fc"/></svg>
+        <svg class="orn heart-doodle layer" data-depth="60" viewBox="0 0 60 54"><path class="stroke" d="M30 50 C 8 34, 2 22, 8 12 C 14 2, 26 4, 30 14 C 34 4, 46 2, 52 12 C 58 22, 52 34, 30 50Z"/></svg>
+        <div class="stamp layer" data-depth="26"><span class="script">maaf</span><span class="mono">no. 01</span></div>
+        <p class="hand annot layer" data-depth="18"><span id="heroTempel"></span><svg class="draw" viewBox="0 0 80 50"><path pathLength="1" d="M76 6 C 50 4, 22 14, 12 40"/><path pathLength="1" d="M4 30 L12 42 L22 33"/></svg></p>
+      </div>
+    </div>
+    <div class="scroll-cue mono"><span>gulir</span><i></i></div>
+  </section>
+
+  <!-- ===================== MARQUEE ===================== -->
+  <div class="ticker" aria-hidden="true"><div class="ticker-track mono" id="ticker"></div></div>
+
+  <!-- ===================== 01 · PENGAKUAN ===================== -->
+  <section class="sec" id="pengakuan" data-chapter="01" data-name="pengakuan">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="mono no">01</span><span class="mono name">pengakuan</span><span class="rule"></span></div>
+      <h2 class="display h2 split-me" id="pgJudul"></h2>
+      <p class="hand aside rv" id="pgBisik"></p>
+      <ol class="confess" id="confess"></ol>
+    </div>
+    <svg class="orn squiggle sq1" data-speed=".12" viewBox="0 0 200 40"><path class="stroke" d="M2 20 C 20 2, 40 38, 60 20 S 100 2, 120 20 S 160 38, 198 20"/></svg>
+    <svg class="orn star s3" data-speed="-.18" viewBox="0 0 40 40"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+  </section>
+
+  <!-- ===================== SELINGAN (sticky scrub) ===================== -->
+  <section class="interlude" id="interlude">
+    <div class="sticky">
+      <p class="mono il-top">— jeda sebentar —</p>
+      <h2 class="script il-word" id="ilWord"></h2>
+      <svg class="orn flower il-f1" viewBox="0 0 60 60"><g><ellipse cx="30" cy="14" rx="8" ry="12"/><ellipse cx="30" cy="46" rx="8" ry="12"/><ellipse cx="14" cy="30" rx="12" ry="8"/><ellipse cx="46" cy="30" rx="12" ry="8"/></g><circle cx="30" cy="30" r="7" class="fc"/></svg>
+      <svg class="orn star il-s1" viewBox="0 0 40 40"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+      <svg class="orn heart-doodle il-h1" viewBox="0 0 60 54"><path class="stroke" d="M30 50 C 8 34, 2 22, 8 12 C 14 2, 26 4, 30 14 C 34 4, 46 2, 52 12 C 58 22, 52 34, 30 50Z"/></svg>
+    </div>
+  </section>
+
+  <!-- ===================== 02 · KENANGAN (galeri horizontal) ===================== -->
+  <section class="gallery" id="kenangan" data-chapter="02" data-name="kenangan">
+    <div class="gal-pin">
+      <div class="wrap gal-head">
+        <div class="sec-head rv"><span class="mono no">02</span><span class="mono name">kenangan</span><span class="rule"></span></div>
+        <div class="gal-title-row">
+          <h2 class="display h2 split-me">tentang kamu</h2>
+          <p class="hand aside rv">ketuk fotonya buat lihat lebih jelas ✿</p>
+        </div>
+      </div>
+      <div class="gal-track" id="galTrack"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 · ALASAN ===================== -->
+  <section class="sec" id="alasan" data-chapter="03" data-name="alasan">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="mono no">03</span><span class="mono name">alasan</span><span class="rule"></span></div>
+      <h2 class="display h2 split-me" id="alJudul"></h2>
+      <p class="hand aside rv" id="alBisik"></p>
+      <div class="cards" id="cards"></div>
+    </div>
+    <svg class="orn star s4" data-speed=".2" viewBox="0 0 40 40"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+    <svg class="orn flower f2" data-speed="-.15" viewBox="0 0 60 60"><g><ellipse cx="30" cy="14" rx="8" ry="12"/><ellipse cx="30" cy="46" rx="8" ry="12"/><ellipse cx="14" cy="30" rx="12" ry="8"/><ellipse cx="46" cy="30" rx="12" ry="8"/></g><circle cx="30" cy="30" r="7" class="fc"/></svg>
+  </section>
+
+  <!-- ===================== 04 · JANJI ===================== -->
+  <section class="sec" id="janji" data-chapter="04" data-name="janji">
+    <div class="wrap narrow">
+      <div class="sec-head rv"><span class="mono no">04</span><span class="mono name">janji</span><span class="rule"></span></div>
+      <h2 class="display h2 split-me" id="jnJudul"></h2>
+      <p class="hand aside rv" id="jnBisik"></p>
+      <div class="notepad rv">
+        <span class="tape"></span><span class="tape pink r"></span>
+        <p class="mono np-head"><span>to-do: jadi lebih baik</span><span id="today"></span></p>
+        <ul class="promises" id="promises"></ul>
+      </div>
+    </div>
+    <svg class="orn squiggle sq2" data-speed="-.1" viewBox="0 0 200 40"><path class="stroke" d="M2 20 C 20 2, 40 38, 60 20 S 100 2, 120 20 S 160 38, 198 20"/></svg>
+  </section>
+
+  <!-- ===================== 05 · SURAT ===================== -->
+  <section class="sec" id="surat" data-chapter="05" data-name="surat">
+    <div class="wrap narrow">
+      <div class="sec-head rv"><span class="mono no">05</span><span class="mono name">surat</span><span class="rule"></span></div>
+      <article class="letter rv">
+        <span class="tape"></span><span class="tape lav r"></span>
+        <div class="stamp letter-stamp"><span class="script">maaf</span><span class="mono">no. 01</span></div>
+        <p class="mono letter-date" id="letterDate"></p>
+        <h3 class="script letter-head" id="letterHead"></h3>
+        <div class="letter-body" id="letterBody"></div>
+        <p class="script letter-sign" id="letterSign"></p>
+        <p class="hand letter-ps" id="letterPs"></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 06 · PERTANYAAN ===================== -->
+  <section class="sec ask" id="tanya" data-chapter="06" data-name="jawaban">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="mono no">06</span><span class="mono name">jawaban</span><span class="rule"></span></div>
+      <h2 class="display ask-title split-me" id="askTitle"></h2>
+      <p class="hand aside rv" id="askBisik"></p>
+      <div class="ask-btns rv">
+        <button class="btn clay big" id="yesBtn"></button>
+        <button class="btn ghost big" id="noBtn"></button>
+      </div>
+    </div>
+    <svg class="orn heart-doodle ask-h" data-speed=".15" viewBox="0 0 60 54"><path class="stroke" d="M30 50 C 8 34, 2 22, 8 12 C 14 2, 26 4, 30 14 C 34 4, 46 2, 52 12 C 58 22, 52 34, 30 50Z"/></svg>
+    <svg class="orn star ask-s" data-speed="-.2" viewBox="0 0 40 40"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="foot">
+    <div class="wrap">
+      <p class="counter rv" id="counterWrap">sudah <b class="display" id="dayCount">0</b> hari sejak <span class="hand" id="sinceText"></span><br><span class="mono">dan aku pengen nambah angkanya terus.</span></p>
+      <div class="foot-row mono">
+        <span id="footSign"></span>
+        <a href="#top">kembali ke atas ↑</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <figure class="lb-card"><span class="tape"></span><img id="lbImg" alt=""><figcaption><span class="hand" id="lbCap"></span><span class="mono" id="lbTag"></span></figcaption></figure>
+  <button class="lb-close mono" id="lbClose">tutup ✕</button>
+</div>
+
+<!-- ===================== HASIL JAWABAN ===================== -->
+<div id="result" aria-hidden="true">
+  <div class="res-card">
+    <span class="tape"></span><span class="tape pink r"></span>
+    <p class="mono res-tag" id="resTag"></p>
+    <h2 class="script res-title" id="resTitle"></h2>
+    <p class="res-text" id="resText"></p>
+    <div class="sendbox" id="sendbox">
+      <label class="hand" for="msg">ada yang mau kamu bilang ke aku? (boleh kosong)</label>
+      <textarea id="msg" placeholder="tulis di sini..."></textarea>
+      <div class="send-btns">
+        <button class="btn clay" id="sendGh">simpan jawaban 🤍</button>
+        <button class="btn ghost" id="sendWa">balas lewat WhatsApp</button>
+      </div>
+      <p class="mono send-note" id="sendNote"></p>
+    </div>
+    <button class="again mono" id="again">↺ baca lagi dari awal</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
